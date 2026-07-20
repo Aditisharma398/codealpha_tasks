@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixyfy - Modern Fluid Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Navigation & Search Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Liquid Glass Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Fancy Logo -->
+            <a href="#" class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Pixyfy<span>.</span>
+            </a>
+
+            <!-- Search Bar Wrapper -->
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Search incredible designs..." id="nav-search">
+            </div>
+
+            <!-- Auth Buttons -->
+            <div class="auth-actions">
+                <button class="btn-auth login-btn">Log In</button>
+                <button class="btn-auth signup-btn">Sign Up</button>
+            </div>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="gallery-container">
+        <header>
+            <h1>Explore <span>Imagination</span></h1>
+            
+            <!-- Category Filters -->
+            <div class="filter-wrapper">
+                <button class="filter-btn active" data-target="all">All</button>
+                <button class="filter-btn" data-target="nature">Nature</button>
+                <button class="filter-btn" data-target="architecture">Architecture</button>
+                <button class="filter-btn" data-target="tech">Abstract</button>
+            </div>
+        </header>
+
+        <!-- Gallery Grid and Lightbox remain exactly the same as before -->
+<!-- 
+    <div class="gallery-container">
+        <header>
+            <h1>Creative <span>Gallery</span></h1>
+            
+            <div class="filter-wrapper">
+                <button class="filter-btn active" data-target="all">All</button>
+                <button class="filter-btn" data-target="nature">Nature</button>
+                <button class="filter-btn" data-target="architecture">Architecture</button>
+                <button class="filter-btn" data-target="tech">Abstract</button>
+            </div>
+        </header> -->
+
+        <main class="gallery-grid">
+            <div class="gallery-item" data-category="nature">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Majestic Mountains" class="gallery-img">
+                <div class="img-overlay"><h3>Majestic Mountains</h3></div>
+            </div>
+            <div class="gallery-item" data-category="nature">
+                <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=600&q=80" alt="Mystic Forest" class="gallery-img">
+                <div class="img-overlay"><h3>Mystic Forest</h3></div>
+            </div>
+
+            <div class="gallery-item" data-category="architecture">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Cyber Skyscraper" class="gallery-img">
+                <div class="img-overlay"><h3>Cyber Skyscraper</h3></div>
+            </div>
+            <div class="gallery-item" data-category="architecture">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Modern Interior" class="gallery-img">
+                <div class="img-overlay"><h3>Modern Interior</h3></div>
+            </div>
+
+            <div class="gallery-item" data-category="tech">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" alt="Digital Matrix" class="gallery-img">
+                <div class="img-overlay"><h3>Digital Matrix</h3></div>
+            </div>
+            <div class="gallery-item" data-category="tech">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Liquid Neon Fluid" class="gallery-img">
+                <div class="img-overlay"><h3>Liquid Fluid Art</h3></div>
+            </div>
+        </main>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <button class="close-btn" id="close-btn"><i class="fas fa-times"></i></button>
+        <button class="nav-btn prev-btn" id="prev-btn"><i class="fas fa-chevron-left"></i></button>
+        
+        <div class="lightbox-content">
+            <img src="" alt="Enlarged view" id="lightbox-img">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+        
+        <button class="nav-btn next-btn" id="next-btn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-content">
+            <button class="auth-close-btn" id="auth-close-btn"><i class="fa-solid fa-times"></i></button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" data-tab="login">Log In</button>
+                <button class="auth-tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+
+            <div class="auth-form-container active" id="login-form-panel">
+                <form class="auth-form" onsubmit="event.preventDefault(); alert('Logged in successfully! (Simulation)');">
+                    <div class="input-group">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <div class="auth-options">
+                        <label><input type="checkbox"> Remember Me</label>
+                        <a href="#" class="forgot-pass">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="auth-submit-btn">Welcome Back</button>
+                </form>
+            </div>
+
+            <div class="auth-form-container" id="signup-form-panel">
+                <form class="auth-form" onsubmit="event.preventDefault(); alert('Account created successfully! (Simulation)');">
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <div class="auth-options">
+                        <label><input type="checkbox" required> I agree to the Terms</label>
+                    </div>
+                    <button type="submit" class="auth-submit-btn signup-glow">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Liquid Glass Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Left Brand Column -->
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Pixyfy<span>.</span>
+                </a>
+                <p class="brand-tagline">Curating the finest digital aesthetics, fluid designs, and immersive visual experiences across the web canvas.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Dribbble"><i class="fa-brands fa-dribbble"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Navigation Links -->
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#">Trending Art</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Top Creators</a></li>
+                    <li><a href="#">Premium Plans</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+
+            <!-- Clean Glass Newsletter Form -->
+            <div class="footer-newsletter">
+                <h4>Stay Inspired</h4>
+                <p>Join our newsletter for fresh designs weekly.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Copyright Bar -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 Pixyfy. Built with fluid motion & glass mechanics.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+ 

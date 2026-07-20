@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="spec-tag tl">NO. 000451<br>REV.&nbsp;A</div>
+  <div class="spec-tag br">4-FUNCTION<br>&plusmn;0.00000001</div>
+
+  <div class="page">
+
+    <header class="hero">
+      <div class="hero-name">Calcio<span class="hero-dot">.</span></div>
+      <div class="hero-tag">Let&rsquo;s calculate<br>every operation.</div>
+    </header>
+
+    <div class="unit">
+
+    <div class="panel">
+      <div class="brand">
+        <span class="brand-mark">CALC</span>
+        <span class="brand-model">MODEL&nbsp;01</span>
+      </div>
+      <div class="panel-controls">
+        <button id="history-toggle" class="icon-btn" onclick="toggleHistory()" aria-label="Toggle history" title="History">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        </button>
+        <button id="theme-toggle" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme" title="Theme">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="screen-inner">
+        <div id="expression" class="expression">&nbsp;</div>
+        <div class="display-row">
+          <input type="text" id="display" readonly placeholder="0" aria-label="Result">
+          <button id="copy-btn" class="copy-btn" onclick="copyResult()" aria-label="Copy result" title="Copy result">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="screen-glare"></div>
+    </div>
+
+    <div class="calculator">
+
+      <aside id="history-panel" class="history-panel">
+        <div class="history-head">
+          <span>History</span>
+          <button class="text-btn" onclick="clearHistory()">Clear</button>
+        </div>
+        <ul id="history-list" class="history-list">
+          <li class="history-empty">No calculations yet</li>
+        </ul>
+      </aside>
+
+      <div class="buttons">
+        <button class="btn func" onclick="clearDisplay()">AC</button>
+        <button class="btn func" onclick="deleteLast()">DEL</button>
+        <button class="btn func" onclick="toggleSign()">+/&minus;</button>
+        <button class="btn operator" onclick="appendValue('/')">&divide;</button>
+
+        <button class="btn num" onclick="appendValue('7')">7</button>
+        <button class="btn num" onclick="appendValue('8')">8</button>
+        <button class="btn num" onclick="appendValue('9')">9</button>
+        <button class="btn operator" onclick="appendValue('*')">&times;</button>
+
+        <button class="btn num" onclick="appendValue('4')">4</button>
+        <button class="btn num" onclick="appendValue('5')">5</button>
+        <button class="btn num" onclick="appendValue('6')">6</button>
+        <button class="btn operator" onclick="appendValue('-')">&minus;</button>
+
+        <button class="btn num" onclick="appendValue('1')">1</button>
+        <button class="btn num" onclick="appendValue('2')">2</button>
+        <button class="btn num" onclick="appendValue('3')">3</button>
+        <button class="btn operator" onclick="appendValue('+')">+</button>
+
+        <button class="btn num zero" onclick="appendValue('0')">0</button>
+        <button class="btn num" onclick="appendValue('.')">.</button>
+        <button class="btn operator" onclick="appendValue('%')">%</button>
+        <button class="btn equal" onclick="calculate()">=</button>
+      </div>
+    </div>
+
+    <div class="hint">Keyboard ready &middot; Enter = &middot; Esc AC &middot; Backspace DEL</div>
+  </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditi Sharma | Frontend Developer</title>
+    <meta name="description" content="Aditi Sharma — Frontend Developer building clean, responsive, and fast websites with HTML, CSS, JavaScript & React. Available for freelance work.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.svg">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #070a13;
+            overflow-x: hidden;
+        }
+
+        /* --- Liquid Glassmorphism Core Styling --- */
+        .liquid-glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .liquid-glass-nav {
+            background: rgba(7, 10, 19, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Organic Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            mix-blend-mode: screen;
+            opacity: 0.2;
+            z-index: 0;
+            animation: floatBlob 16s infinite alternate ease-in-out;
+        }
+        @keyframes floatBlob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(60px, -40px) scale(1.15); }
+            100% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        /* Hide Scrollbar for Slider */
+        .hero-slider-track::-webkit-scrollbar {
+            display: none;
+        }
+        .hero-slider-track {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Scrollbar for Main Page */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070a13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #3b82f6, #ec4899);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* --- Scroll Reveal --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Hero Entrance Animation --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-animate {
+            opacity: 0;
+            animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* --- Floating Tech Badges (About section) --- */
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .float-badge {
+            animation: floatBadge 4s ease-in-out infinite;
+        }
+
+        /* --- Glowing Border Pulse for Profile Card --- */
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 24px rgba(59, 130, 246, 0.25), 0 8px 32px rgba(0,0,0,0.4); }
+            50% { box-shadow: 0 0 40px rgba(236, 72, 153, 0.35), 0 8px 32px rgba(0,0,0,0.4); }
+        }
+        .glow-pulse {
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        /* --- Card lift on hover --- */
+        .lift-hover {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+        }
+        .lift-hover:hover {
+            transform: translateY(-6px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .blob { animation: none; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .hero-animate { opacity: 1; animation: none; }
+            .float-badge, .glow-pulse { animation: none; }
+            .lift-hover:hover { transform: none; }
+        }
+    </style>
+</head>
+<body class="text-gray-200 relative min-h-screen">
+
+    <div class="blob w-[30rem] h-[30rem] bg-blue-600/60 top-[-10%] left-[-10%]"></div>
+    <div class="blob w-[25rem] h-[25rem] bg-purple-600/50 top-[30%] right-[-5%] animation-delay-4000"></div>
+    <div class="blob w-[35rem] h-[35rem] bg-pink-600/40 bottom-[-5%] left-[10%] animation-delay-2000"></div>
+
+    <nav class="liquid-glass-nav fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="bg-gradient-to-r from-blue-400 to-pink-500 bg-clip-text text-transparent">Aditi Sharma</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 font-medium text-sm tracking-wide text-gray-300">
+                <a href="#hero" class="hover:text-white transition-colors">Home</a>
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+                <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+
+            <div class="hidden md:flex items-center">
+                <a href="#contact" class="liquid-glass px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white hover:border-pink-500/50 transition-all duration-300">
+                    Hire Me
+                </a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-xl text-gray-300 focus:outline-none z-50">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden fixed inset-0 bg-[#070a13]/98 backdrop-blur-xl flex flex-col justify-center items-center gap-8 text-xl font-semibold z-40">
+            <a href="#hero" class="mobile-link text-gray-300 hover:text-white">Home</a>
+            <a href="#about" class="mobile-link text-gray-300 hover:text-white">About</a>
+            <a href="#projects" class="mobile-link text-gray-300 hover:text-white">Projects</a>
+            <a href="#skills" class="mobile-link text-gray-300 hover:text-white">Skills</a>
+            <a href="#contact" class="mobile-link text-gray-300 hover:text-white">Contact</a>
+        </div>
+    </nav>
+
+
+    <section id="hero" class="relative min-h-screen pt-32 pb-16 px-6 z-10 max-w-7xl mx-auto flex flex-col justify-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+            
+            <div class="lg:col-span-5 space-y-6 text-left">
+                <div class="hero-animate inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-blue-400 tracking-wider uppercase" style="animation-delay:0.1s">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Available for freelance work
+                </div>
+                <h1 class="hero-animate text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.15]" style="animation-delay:0.25s">
+                    Hi, I'm Aditi <br>a <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-pink-500 bg-clip-text text-transparent">Frontend Developer</span>
+                </h1>
+                <p class="hero-animate text-gray-400 text-sm sm:text-base font-light leading-relaxed max-w-lg" style="animation-delay:0.4s">
+                    I build websites with HTML, CSS, and JavaScript that feel smooth to use and look sharp doing it. I care about clean UX and interfaces people actually enjoy interacting with.
+                </p>
+                <div class="hero-animate pt-2 flex flex-col sm:flex-row gap-4" style="animation-delay:0.55s">
+                    <a href="#contact" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-sm font-semibold shadow-lg shadow-indigo-600/20 transition-all duration-300 text-center hover:scale-[1.03] active:scale-95">
+                        Get In Touch
+                    </a>
+                    <a href="https://github.com/Aditisharma398" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-xl liquid-glass text-white text-sm font-semibold text-center hover:border-blue-500/40 transition-all duration-300 hover:scale-[1.03] active:scale-95">
+                        View GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-animate lg:col-span-7 relative w-full" style="animation-delay:0.3s">
+                <div class="liquid-glass rounded-[2rem] p-4 sm:p-6 relative overflow-hidden">
+                    
+                    <div class="flex items-center justify-between mb-4 px-2">
+                        <span class="text-xs uppercase font-mono tracking-widest text-gray-500">Featured Projects</span>
+                        <div class="flex gap-2">
+                            <button id="hero-prev" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white text-xs hover:bg-white/10 active:scale-95 transition-all">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button id="hero-next" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white text-xs hover:bg-white/10 active:scale-95 transition-all">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="hero-slider" class="hero-slider-track flex gap-6 overflow-x-auto snap-x snap-mandatory">
+                        
+                        <div class="min-w-full snap-start rounded-2xl overflow-hidden bg-gradient-to-br from-indigo-950 to-slate-900 border border-white/5 p-6 flex flex-col justify-between min-h-[320px]">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-full text-[10px] uppercase font-mono">Marketplace</span>
+                                    <div class="flex gap-1"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span><span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span></div>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white">Campus Marketplace</h3>
+                                <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed max-w-md">
+                                    A buy-and-sell platform built for students to trade items within their campus community, with a clean browsing experience and simple listing flow.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                                <span class="font-mono text-gray-500">HTML • CSS • JavaScript</span>
+                                <a href="https://github.com/Aditisharma398" target="_blank" rel="noopener" class="text-white hover:text-pink-400 transition-colors flex items-center gap-1 font-medium">View Project <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="min-w-full snap-start rounded-2xl overflow-hidden bg-gradient-to-br from-purple-950 to-slate-900 border border-white/5 p-6 flex flex-col justify-between min-h-[320px]">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <span class="px-3 py-1 bg-purple-500/10 border border-purple-500/20 text-purple-400 rounded-full text-[10px] uppercase font-mono">Image Gallery</span>
+                                    <div class="flex gap-1"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span><span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span></div>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white">Pixyfy</h3>
+                                <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed max-w-md">
+                                    An image gallery web app with a smooth, responsive layout for browsing and viewing images, built to feel fast and effortless.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                                <span class="font-mono text-gray-500">HTML • CSS • JavaScript</span>
+                                <a href="https://github.com/Aditisharma398" target="_blank" rel="noopener" class="text-white hover:text-pink-400 transition-colors flex items-center gap-1 font-medium">View Project <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="min-w-full snap-start rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-950 to-slate-900 border border-white/5 p-6 flex flex-col justify-between min-h-[320px]">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <span class="px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full text-[10px] uppercase font-mono">Portfolio Site</span>
+                                    <div class="flex gap-1"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span><span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span></div>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white">React Portfolio</h3>
+                                <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed max-w-md">
+                                    A personal portfolio site built with React to showcase projects and skills through a component-based, reusable structure.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                                <span class="font-mono text-gray-500">React • JavaScript</span>
+                                <a href="https://github.com/Aditisharma398" target="_blank" rel="noopener" class="text-white hover:text-pink-400 transition-colors flex items-center gap-1 font-medium">View Project <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section id="about" class="py-24 px-6 relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        <div class="reveal lg:col-span-5 relative flex justify-center">
+            <div class="glow-pulse w-72 h-96 sm:w-80 sm:h-[400px] rounded-[2.5rem] liquid-glass p-4 relative z-10">
+                <div class="w-full h-full rounded-[2rem] border border-white/10 flex flex-col justify-end p-6 relative overflow-hidden">
+                    <img src="profile.jpg" alt="Aditi Sharma" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#070a13] via-[#070a13]/10 to-transparent"></div>
+                    <div class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/10 flex items-center justify-center text-white text-lg z-10">
+                        💻
+                    </div>
+                    <div class="relative z-10">
+                        <h4 class="text-white text-xl font-bold">Aditi Sharma</h4>
+                        <p class="text-xs text-gray-400 font-mono mt-1">Frontend Developer • Freelancer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute top-8 left-12 w-72 h-96 sm:w-80 sm:h-[400px] rounded-[2.5rem] bg-gradient-to-tr from-pink-500/20 to-transparent blur-sm -z-0 transform -rotate-6"></div>
+
+            <div class="float-badge liquid-glass hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl absolute -top-4 -right-2 z-20" style="animation-delay:0s">
+                <i class="fa-brands fa-react text-cyan-400"></i>
+                <span class="text-xs font-mono text-white">React</span>
+            </div>
+            <div class="float-badge liquid-glass hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl absolute top-1/3 -left-8 z-20" style="animation-delay:1.3s">
+                <i class="fa-brands fa-js text-yellow-400"></i>
+                <span class="text-xs font-mono text-white">JavaScript</span>
+            </div>
+            <div class="float-badge liquid-glass hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl absolute -bottom-4 right-6 z-20" style="animation-delay:2.1s">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-mono text-white">Open to work</span>
+            </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+            <span class="reveal text-xs font-bold tracking-widest text-blue-400 uppercase">About Me</span>
+            <h2 class="reveal text-3xl md:text-4xl font-bold text-white" style="transition-delay:0.05s">I build websites that feel as good as they look</h2>
+            <p class="reveal text-gray-400 font-light leading-relaxed text-sm sm:text-base" style="transition-delay:0.1s">
+                I'm a frontend developer who builds websites using HTML, CSS, and JavaScript, focused on smooth UX and interfaces that feel good to use. I enjoy taking an idea from a rough layout to a polished, responsive site, and I'm currently expanding into React to build more dynamic, component-driven experiences. I'm available for freelance projects, big or small.
+            </p>
+
+            <div class="reveal flex flex-wrap gap-3 pt-1" style="transition-delay:0.15s">
+                <span class="liquid-glass lift-hover px-4 py-2 rounded-full text-xs text-gray-300 flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-blue-400"></i> Clean, readable code</span>
+                <span class="liquid-glass lift-hover px-4 py-2 rounded-full text-xs text-gray-300 flex items-center gap-2"><i class="fa-solid fa-mobile-screen text-pink-400"></i> Fully responsive builds</span>
+                <span class="liquid-glass lift-hover px-4 py-2 rounded-full text-xs text-gray-300 flex items-center gap-2"><i class="fa-solid fa-bolt text-yellow-400"></i> Fast turnaround</span>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+                <div class="reveal liquid-glass lift-hover p-4 rounded-2xl" style="transition-delay:0.2s">
+                    <span class="stat-number block text-2xl font-bold text-white" data-target="9.0" data-decimals="1">0.0</span>
+                    <span class="text-xs text-gray-500">CGPA</span>
+                </div>
+                <div class="reveal liquid-glass lift-hover p-4 rounded-2xl" style="transition-delay:0.28s">
+                    <span class="block text-2xl font-bold text-white"><span class="stat-number" data-target="5">0</span>+</span>
+                    <span class="text-xs text-gray-500">Projects Built</span>
+                </div>
+                <div class="reveal liquid-glass lift-hover p-4 rounded-2xl col-span-2 sm:col-span-1" style="transition-delay:0.36s">
+                    <span class="block text-2xl font-bold text-white">Open</span>
+                    <span class="text-xs text-gray-500">To Freelance Work</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="projects" class="py-24 px-6 relative z-10 max-w-7xl mx-auto">
+        <div class="reveal text-center max-w-xl mx-auto mb-16">
+            <span class="text-xs font-bold tracking-widest text-blue-400 uppercase">My Work</span>
+            <h2 class="text-3xl font-bold text-white mt-1">Projects</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="reveal lift-hover liquid-glass rounded-2xl p-6 flex flex-col justify-between group hover:border-blue-500/30 transition-all" style="transition-delay:0.00s">
+                <div class="space-y-3">
+                    <span class="inline-block px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-full text-[10px] uppercase font-mono">E-Commerce</span>
+                    <h3 class="text-xl font-bold text-white">Ecom Project</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed">
+                        An online store front with product listings, a shopping cart, and a smooth checkout flow, built to feel quick and easy to browse.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                    <span class="font-mono text-gray-500">HTML • CSS • JS</span>
+                    <a href="https://github.com/Aditisharma398" target="_blank" rel="noopener" class="text-white hover:text-pink-400 transition-colors flex items-center gap-1 font-medium">View <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                </div>
+            </div>
+
+            <div class="reveal lift-hover liquid-glass rounded-2xl p-6 flex flex-col justify-between group hover:border-emerald-500/30 transition-all" style="transition-delay:0.08s">
+                <div class="space-y-3">
+                    <span class="inline-block px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full text-[10px] uppercase font-mono">Portfolio Site</span>
+                    <h3 class="text-xl font-bold text-white">React Portfolio</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed">
+                        A personal portfolio site built with React to showcase projects and skills through a component-based, reusable structure.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                    <span class="font-mono text-gray-500">React • JavaScript</span>
+                    <a href="https://github.com/Aditisharma398" target="_blank" rel="noopener" class="text-white hover:text-pink-400 transition-colors flex items-center gap-1 font-medium">View <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                </div>
+            </div>
+
+            <div class="reveal lift-hover liquid-glass rounded-2xl p-6 flex flex-col justify-between group hover:border-purple-500/30 transition-all" style="transition-delay:0.16s">
+                <div class="space-y-3">
+                    <span class="inline-block px-3 py-1 bg-purple-500/10 border border-purple-500/20 text-purple-400 rounded-full text-[10px] uppercase font-mono">Image Gallery</span>
+                    <h3 class="text-xl font-bold text-white">Pixyfy</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed">
+                        An image gallery web app with a responsive layout for browsing and viewing images, built to feel fast and effortless.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                    <span class="font-mono text-gray-500">HTML • CSS • JS</span>
+                    <a href="https://github.com/Aditisharma398" target="_blank" rel="noopener" class="text-white hover:text-pink-400 transition-colors flex items-center gap-1 font-medium">View <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                </div>
+            </div>
+
+            <div class="reveal lift-hover liquid-glass rounded-2xl p-6 flex flex-col justify-between group hover:border-cyan-500/30 transition-all" style="transition-delay:0.24s">
+                <div class="space-y-3">
+                    <span class="inline-block px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-full text-[10px] uppercase font-mono">Weather App</span>
+                    <h3 class="text-xl font-bold text-white">Weather Detection</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed">
+                        A weather app that pulls live data for any city and shows current conditions and forecast in a clean, readable layout.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                    <span class="font-mono text-gray-500">HTML • CSS • JS • API</span>
+                    <a href="https://github.com/Aditisharma398" target="_blank" rel="noopener" class="text-white hover:text-pink-400 transition-colors flex items-center gap-1 font-medium">View <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                </div>
+            </div>
+
+            <div class="reveal lift-hover liquid-glass rounded-2xl p-6 flex flex-col justify-between group hover:border-pink-500/30 transition-all" style="transition-delay:0.32s">
+                <div class="space-y-3">
+                    <span class="inline-block px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-400 rounded-full text-[10px] uppercase font-mono">Marketplace</span>
+                    <h3 class="text-xl font-bold text-white">Campus Marketplace</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed">
+                        A buy-and-sell platform built for students to trade items within their campus community, with a clean browsing experience.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                    <span class="font-mono text-gray-500">HTML • CSS • JS</span>
+                    <a href="https://github.com/Aditisharma398" target="_blank" rel="noopener" class="text-white hover:text-pink-400 transition-colors flex items-center gap-1 font-medium">View <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section id="skills" class="py-24 px-6 relative z-10 max-w-7xl mx-auto">
+        <div class="reveal text-center max-w-xl mx-auto mb-16">
+            <span class="text-xs font-bold tracking-widest text-purple-400 uppercase">What I Work With</span>
+            <h2 class="text-3xl font-bold text-white mt-1">Skills & Tools</h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="reveal lift-hover liquid-glass p-6 rounded-2xl text-center group hover:border-blue-500/30 transition-all" style="transition-delay:0.00s">
+                <div class="w-12 h-12 mx-auto rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-xl group-hover:scale-105 transition-transform">
+                    <i class="fa-brands fa-html5"></i>
+                </div>
+                <h3 class="text-white font-medium mt-4 text-sm sm:text-base">HTML & CSS</h3>
+                <span class="text-xs text-gray-500 font-mono block mt-1">Responsive Layouts</span>
+            </div>
+
+            <div class="reveal lift-hover liquid-glass p-6 rounded-2xl text-center group hover:border-yellow-500/30 transition-all" style="transition-delay:0.07s">
+                <div class="w-12 h-12 mx-auto rounded-xl bg-yellow-500/10 flex items-center justify-center text-yellow-400 text-xl group-hover:scale-105 transition-transform">
+                    <i class="fa-brands fa-js"></i>
+                </div>
+                <h3 class="text-white font-medium mt-4 text-sm sm:text-base">JavaScript</h3>
+                <span class="text-xs text-gray-500 font-mono block mt-1">Interactive UI Logic</span>
+            </div>
+
+            <div class="reveal lift-hover liquid-glass p-6 rounded-2xl text-center group hover:border-cyan-500/30 transition-all" style="transition-delay:0.14s">
+                <div class="w-12 h-12 mx-auto rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-xl group-hover:scale-105 transition-transform">
+                    <i class="fa-brands fa-react"></i>
+                </div>
+                <h3 class="text-white font-medium mt-4 text-sm sm:text-base">React</h3>
+                <span class="text-xs text-gray-500 font-mono block mt-1">Component-Based UI</span>
+            </div>
+
+            <div class="reveal lift-hover liquid-glass p-6 rounded-2xl text-center group hover:border-red-500/30 transition-all" style="transition-delay:0.21s">
+                <div class="w-12 h-12 mx-auto rounded-xl bg-red-500/10 flex items-center justify-center text-red-400 text-xl group-hover:scale-105 transition-transform">
+                    <i class="fa-brands fa-java"></i>
+                </div>
+                <h3 class="text-white font-medium mt-4 text-sm sm:text-base">Java</h3>
+                <span class="text-xs text-gray-500 font-mono block mt-1">Core Programming</span>
+            </div>
+
+            <div class="reveal lift-hover liquid-glass p-6 rounded-2xl text-center group hover:border-pink-500/30 transition-all" style="transition-delay:0.28s">
+                <div class="w-12 h-12 mx-auto rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-xl group-hover:scale-105 transition-transform">
+                    <i class="fa-brands fa-python"></i>
+                </div>
+                <h3 class="text-white font-medium mt-4 text-sm sm:text-base">Python</h3>
+                <span class="text-xs text-gray-500 font-mono block mt-1">Scripting & Logic</span>
+            </div>
+
+            <div class="reveal lift-hover liquid-glass p-6 rounded-2xl text-center group hover:border-indigo-500/30 transition-all" style="transition-delay:0.35s">
+                <div class="w-12 h-12 mx-auto rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-xl group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <h3 class="text-white font-medium mt-4 text-sm sm:text-base">MySQL</h3>
+                <span class="text-xs text-gray-500 font-mono block mt-1">Database Design</span>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contact" class="py-24 px-6 relative z-10 max-w-4xl mx-auto">
+        <div class="reveal liquid-glass rounded-[2rem] p-8 sm:p-12 relative overflow-hidden">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-xs font-bold tracking-widest text-emerald-400 uppercase">Let's Work Together</span>
+                <h2 class="text-3xl font-bold text-white mt-1">Get In Touch</h2>
+                <p class="text-gray-400 font-light text-xs sm:text-sm mt-2">Have a project in mind? Send me a message and let's talk about it.</p>
+            </div>
+
+            <form class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-medium text-gray-400 uppercase tracking-wider mb-2">Your Name</label>
+                        <input type="text" placeholder="John Doe" class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-medium text-gray-400 uppercase tracking-wider mb-2">Your Email</label>
+                        <input type="email" placeholder="john@example.com" class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-medium text-gray-400 uppercase tracking-wider mb-2">Project Details</label>
+                    <textarea rows="4" placeholder="Tell me a bit about what you're looking to build..." class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors resize-none text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-sm font-semibold shadow-lg transition-all duration-300">
+                    Send Message <i class="fa-solid fa-paper-plane ml-2 text-[10px]"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+
+    <footer class="border-t border-white/5 pt-16 pb-8 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div class="lg:col-span-2 space-y-4">
+                <a href="#" class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                    <span class="bg-gradient-to-r from-blue-400 to-pink-500 bg-clip-text text-transparent">Aditi Sharma</span>
+                </a>
+                <p class="text-sm text-gray-500 font-light leading-relaxed max-w-sm">
+                    Frontend developer crafting clean, responsive interfaces with HTML, CSS, JavaScript, and React. Currently open to freelance projects and full-time opportunities.
+                </p>
+                <div class="flex items-center gap-2 text-xs text-gray-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Available for freelance work
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="text-white text-sm font-semibold uppercase tracking-wider">Quick Links</h4>
+                <div class="flex flex-col gap-2 text-sm text-gray-500">
+                    <a href="#hero" class="hover:text-white transition-colors">Home</a>
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+                    <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="text-white text-sm font-semibold uppercase tracking-wider">Get In Touch</h4>
+                <div class="flex flex-col gap-2 text-sm text-gray-500">
+                    <a href="mailto:hello@aditisharma.dev" class="hover:text-white transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-xs text-blue-400"></i> hello@aditisharma.dev
+                    </a>
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-xs text-pink-400"></i> India
+                    </span>
+                </div>
+                <div class="flex gap-4 text-base text-gray-400 pt-1">
+                    <a href="https://github.com/Aditisharma398" target="_blank" rel="noopener" aria-label="GitHub" class="hover:text-white transition-colors"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/aditi-sharma-409211338/" target="_blank" rel="noopener" aria-label="LinkedIn" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="mailto:hello@aditisharma.dev" aria-label="Email" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <p>&copy; 2026 Aditi Sharma. All rights reserved.</p>
+            <button id="back-to-top" aria-label="Back to top" class="liquid-glass lift-hover w-10 h-10 rounded-full flex items-center justify-center text-white hover:text-blue-400 transition-colors">
+                <i class="fa-solid fa-arrow-up text-xs"></i>
+            </button>
+        </div>
+    </footer>
+
+
+    <script>
+        // --- Scroll Reveal Animation ---
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => revealObserver.observe(el));
+
+        // --- Stat Count-Up Animation ---
+        const statEls = document.querySelectorAll('.stat-number');
+        const animateCount = (el) => {
+            const target = parseFloat(el.dataset.target);
+            const decimals = parseInt(el.dataset.decimals || '0');
+            const duration = 1200;
+            const start = performance.now();
+            function step(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const value = target * eased;
+                el.textContent = decimals > 0 ? value.toFixed(decimals) : Math.round(value);
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        };
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCount(entry.target);
+                    statObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        statEls.forEach(el => statObserver.observe(el));
+
+        // --- Navigation Background Scroll Adjustment ---
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                nav.classList.add('shadow-2xl', 'bg-[#070a13]/95');
+            } else {
+                nav.classList.remove('shadow-2xl', 'bg-[#070a13]/95');
+            }
+        });
+
+        // --- Mobile Drawer Toggle Logic ---
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-bars-staggered';
+                document.body.style.overflow = '';
+            } else {
+                icon.className = 'fa-solid fa-xmark';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // --- Back to Top Button ---
+        const backToTopBtn = document.getElementById('back-to-top');
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // --- Hero Integrated Slider Implementation ---
+        const slider = document.getElementById('hero-slider');
+        const nextBtn = document.getElementById('hero-next');
+        const prevBtn = document.getElementById('hero-prev');
+
+        if (slider && nextBtn && prevBtn) {
+            // Evaluates precise layout bounding intervals dynamically
+            nextBtn.addEventListener('click', () => {
+                const slideWidth = slider.clientWidth;
+                if (slider.scrollLeft + slideWidth >= slider.scrollWidth - 10) {
+                    slider.scrollTo({ left: 0, behavior: 'smooth' }); // Elegant looping wrap-around
+                } else {
+                    slider.scrollBy({ left: slideWidth, behavior: 'smooth' });
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                const slideWidth = slider.clientWidth;
+                if (slider.scrollLeft <= 10) {
+                    slider.scrollTo({ left: slider.scrollWidth, behavior: 'smooth' }); // Backwards wrap-around
+                } else {
+                    slider.scrollBy({ left: -slideWidth, behavior: 'smooth' });
+                }
+            });
+
+            // Fallback: Optional Auto-Rotate every 7 seconds to captivate passive users
+            let autoTimer = setInterval(() => nextBtn.click(), 7000);
+            slider.addEventListener('mouseenter', () => clearInterval(autoTimer));
+            slider.addEventListener('touchstart', () => clearInterval(autoTimer));
+        }
+    </script>
+</body>
+</html>
